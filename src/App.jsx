@@ -1,22 +1,26 @@
 import { useState } from 'react'
-import { useEffect } from 'react'
 import './App.css'
-import Profile from './Profile.jsx'
-import Count from './Count.jsx'
-
-//import UserDetails from './UserDetails.jsx'
-//import viteLogo from './assets/vite.svg'
+import Home from './Home'
+import Profile from './Profile'
+import UserDetails from './UserDetails'
 
 function App() {
   const [count, setCount] = useState(0)
+  // Keep track of which page is open: 'home' or 'userdetails'
+  const [page, setPage] = useState('home')
 
+  if (page === 'userdetails') {
+    return <UserDetails onBack={() => setPage('home')} />
+  }
 
   return (
     <>
-    <Home />
-    <Profile name="Gauri " age={21}/>
-    <Count />
-
+     <Home
+       count={count}
+       setCount={setCount}
+       onOpenUserDetails={() => setPage('userdetails')}
+     />
+     <Profile/>
     </>
   )
 }
