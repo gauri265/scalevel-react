@@ -8,10 +8,12 @@ import Count from './Count.jsx'
 //import viteLogo from './assets/vite.svg'
 
 function App() {
-  //const [count, setCount] = useState(0)
+  const [count, setCount] = useState(0)
+
 
   return (
     <>
+    <Home />
     <Profile name="Gauri " age={21}/>
     <Count />
 
